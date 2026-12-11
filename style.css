@@ -191,3 +191,15 @@ footer { margin-top: 4rem; padding: 24px 0; border-top: 1px solid var(--line); c
 /* red notice on the home page */
 .notice { color: #c62828; font-weight: 700; margin: 1.5rem 0 0; }
 @media (prefers-color-scheme: dark) { .notice { color: #ff8a80; } }
+
+/* Cite button and BibTeX window */
+button.cite { margin-left: 8px; border: 1px solid var(--line); background: var(--bg-soft); color: var(--accent); border-radius: 999px; padding: 0 9px; font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; }
+button.cite:hover { border-color: var(--accent); }
+button.cite-p { border: 0; cursor: pointer; font-family: inherit; line-height: inherit; }
+.citebox { max-width: min(760px, 94vw); width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; background: var(--bg); color: var(--text); box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+.citebox::backdrop { background: rgba(0,0,0,.45); }
+.citebox h3 { margin: 0 0 .7rem; }
+.citebox pre { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-size: .82rem; white-space: pre-wrap; word-break: break-word; max-height: 60vh; overflow: auto; margin: 0; }
+.citebtns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.citebtns button { border: 0; border-radius: 999px; padding: 6px 16px; font: inherit; font-weight: 600; cursor: pointer; background: var(--brand); color: var(--bg); }
+.citebtns .close { background: var(--bg-soft); color: var(--text); border: 1px solid var(--line); }

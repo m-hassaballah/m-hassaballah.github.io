@@ -41,3 +41,36 @@
     });
   });
 })();
+
+// "Cite" buttons: show the paper's BibTeX in a small window, with a Copy button.
+(function () {
+  var buttons = document.querySelectorAll("button[data-bib]");
+  if (!buttons.length) return;
+  var box = document.createElement("dialog");
+  box.className = "citebox";
+  box.innerHTML = '<h3>Cite this paper (BibTeX)</h3><pre></pre>' +
+    '<div class="citebtns"><button type="button" class="copy">Copy</button>' +
+    '<button type="button" class="close">Close</button></div>';
+  document.body.appendChild(box);
+  var pre = box.querySelector("pre"), copy = box.querySelector(".copy");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      pre.textContent = b.dataset.bib;
+      copy.textContent = "Copy";
+      box.showModal();
+    });
+  });
+  copy.addEventListener("click", function () {
+    var done = function () { copy.textContent = "Copied ✓"; };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(pre.textContent).then(done, function () { select(); });
+    } else { select(); }
+  });
+  function select() {  // fallback: select the text so it can be copied by hand
+    var r = document.createRange(); r.selectNodeContents(pre);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    copy.textContent = "Press Ctrl+C";
+  }
+  box.querySelector(".close").addEventListener("click", function () { box.close(); });
+  box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+})();
