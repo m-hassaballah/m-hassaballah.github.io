@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle Detection and Tracking | M. Hassaballah</title>
+<meta name="description" content="M. Hassaballah, Professor of Computer Science. Research in computer vision, image processing, biometrics, biomedical AI and data security.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="images/profile.png">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html">M. Hassaballah</a>
+  <nav><a href="index.html" class=active>Home</a><a href="publications.html">Publications</a><a href="research.html">Research</a><a href="service.html">Service</a><a href="teaching.html">Teaching</a><a href="personal.html">Personal</a></nav>
+</div></header>
+<main class="wrap">
+<p class="back"><a href="index.html#projects">&larr; Featured projects</a></p>
+<h1>Vehicle Detection and Tracking</h1>
+<p class="pauthors">M. Hassaballah and M. A. Kenk</p>
+<p class="lead">A driver assistance or traffic monitoring system has to find the vehicles around it on bad days as well as clear ones. Fog, rain, snow and blowing sand hide vehicles from the camera and make them easy to miss. This project develops methods to detect and track vehicles on real roads, and provides a public image dataset for testing such methods in bad weather.</p>
+<figure class="pfig"><img src="images/projects/vehicle-detection.png" alt="Four road scenes in fog, rain, snow and a sandstorm, with coloured boxes around cars, buses, trucks, motorcycles, bicycles and people"><figcaption class="muted">Labelled road users in four weather conditions from the DAWN dataset. Figure from Kenk and Hassaballah (arXiv:2008.05402), CC BY 4.0.</figcaption></figure>
+<section><h2>Papers</h2><article class="ppaper"><h3>Detection and tracking in adverse weather</h3><p>First improves the visibility of the image, then finds vehicles of different sizes with a multi-scale convolutional network. The tracker links detections over time using only their boxes and scores, which keeps it fast, and it can recover vehicles that the detector misses for a while.</p><p class="muted">M. Hassaballah, M. A. Kenk, K. Muhammad, S. Minaee. <strong>Vehicle Detection and Tracking in Adverse Weather Using a Deep Learning Framework</strong>. IEEE Transactions on Intelligent Transportation Systems, Vol. 22(7), pp. 4230–4242, 2021.</p><div class="pbtns"><a class="pbtn" href="https://doi.org/10.1109/tits.2020.3014013" target="_blank" rel="noopener">Paper</a></div></article><article class="ppaper"><h3>DAWN dataset</h3><p>A collection of 1,000 real traffic images taken in fog, rain, snow and sandstorms, on city streets, highways and freeways. It has 7,845 labelled boxes covering cars, buses, trucks, motorcycles, bicycles and people.</p><p class="muted">M. A. Kenk, M. Hassaballah. <strong>DAWN: Vehicle Detection in Adverse Weather Nature Dataset</strong>. arXiv:2008.05402, 2020.</p><div class="pbtns"><a class="pbtn" href="https://arxiv.org/abs/2008.05402" target="_blank" rel="noopener">Paper</a><a class="pbtn" href="https://data.mendeley.com/datasets/766ygrbt8y/3" target="_blank" rel="noopener">Dataset</a></div></article><article class="ppaper"><h3>Detection in urban traffic</h3><p>Describes the texture and appearance of vehicle parts with local binary patterns and groups them using clustering forests. The learned features then produce a saliency map that shows where the vehicles are.</p><p class="muted">M. Hassaballah, M. A. Kenk, I. M. El-Henawy. <strong>Local binary pattern-based on-road vehicle detection in urban traffic scene</strong>. Pattern Analysis and Applications, Vol. 23(4), pp. 1505–1521, 2020.</p><div class="pbtns"><a class="pbtn" href="https://doi.org/10.1007/s10044-020-00874-9" target="_blank" rel="noopener">Paper</a></div></article></section>
+<section><h2>Datasets</h2><p>The deep learning method was tested on three datasets:</p><ul class="list"><li>DAWN (traffic in bad weather)</li><li>KITTI (driving scenes)</li><li>MS-COCO (general object detection)</li></ul></section>
+</main>
+<footer><div class="wrap">© 2026 M. Hassaballah · Last updated December 2026</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

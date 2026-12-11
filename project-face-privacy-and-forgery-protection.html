@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Face Privacy and Forgery Protection | M. Hassaballah</title>
+<meta name="description" content="M. Hassaballah, Professor of Computer Science. Research in computer vision, image processing, biometrics, biomedical AI and data security.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="images/profile.png">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html">M. Hassaballah</a>
+  <nav><a href="index.html" class=active>Home</a><a href="publications.html">Publications</a><a href="research.html">Research</a><a href="service.html">Service</a><a href="teaching.html">Teaching</a><a href="personal.html">Personal</a></nav>
+</div></header>
+<main class="wrap">
+<p class="back"><a href="index.html#projects">&larr; Featured projects</a></p>
+<h1>Face Privacy and Forgery Protection</h1>
+<p class="pauthors">T. Qiao and M. Hassaballah</p>
+<p class="lead">A photo of a face can be misused in two ways: to create a convincing fake, or to identify someone without their consent. This project works on both problems. One method protects photos from tools that forge faces, and the other lets a face recognition service work without seeing the faces themselves.</p>
+<figure class="pfig"><img src="images/projects/face-protection-fig1.png" alt="Diagram in two parts. Part a: a detector decides whether a generated face is real or fake. Part b: a watermark is added to a photo, and three generative models then produce only spoiled faces."><figcaption class="muted">Two ways to fight forged faces: detecting a fake after it is made (a), or protecting the photo with a watermark so that the forgery fails (b). © 2024 IEEE. Reprinted from Fig. 1 of T. Qiao et al., IEEE Transactions on Information Forensics and Security, Vol. 19.</figcaption></figure>
+<section><h2>Papers</h2><article class="ppaper"><h3>Watermark against facial forgery</h3><p>Adds a watermark to a photo that spoils the result when a forgery tool tries to change the face. When a new forgery tool appears, the watermark can be extended to cover it while keeping the protection it already had.</p><p class="muted">T. Qiao, B. Zhao, R. Shi, M. Han, M. Hassaballah, F. Retraint, X. Luo. <strong>Scalable Universal Adversarial Watermark Defending Against Facial Forgery</strong>. IEEE Transactions on Information Forensics and Security, Vol. 19, pp. 8998–9011, 2024.</p><div class="pbtns"><a class="pbtn" href="https://doi.org/10.1109/tifs.2024.3460387" target="_blank" rel="noopener">Paper</a></div></article><article class="ppaper"><h3>Privacy-preserving face recognition</h3><p>Lets a cloud service recognize faces without access to the photos or the features taken from them. The feature extraction can be adapted to different applications.</p><p class="muted">W. Hu, D. Zhou, Z. Zhu, T. Qiao, Y. Yao, M. Hassaballah. <strong>Privacy-preserving face recognition method based on extensible feature extraction</strong>. Journal of Visual Communication and Image Representation, Vol. 100, Article 104140, 2024.</p><div class="pbtns"><a class="pbtn" href="https://doi.org/10.1016/j.jvcir.2024.104140" target="_blank" rel="noopener">Paper</a></div></article></section>
+</main>
+<footer><div class="wrap">© 2026 M. Hassaballah · Last updated December 2026</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

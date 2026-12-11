@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical Image Segmentation | M. Hassaballah</title>
+<meta name="description" content="M. Hassaballah, Professor of Computer Science. Research in computer vision, image processing, biometrics, biomedical AI and data security.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="images/profile.png">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html">M. Hassaballah</a>
+  <nav><a href="index.html" class=active>Home</a><a href="publications.html">Publications</a><a href="research.html">Research</a><a href="service.html">Service</a><a href="teaching.html">Teaching</a><a href="personal.html">Personal</a></nav>
+</div></header>
+<main class="wrap">
+<p class="back"><a href="index.html#projects">&larr; Featured projects</a></p>
+<h1>Medical Image Segmentation</h1>
+<p class="pauthors">A. Magdy and M. Hassaballah</p>
+<p class="lead">Outlining a polyp, a cell nucleus or a skin lesion by hand is slow, and the result varies from one expert to another. In this project we design deep networks that draw these outlines automatically. All three networks follow the encoder–decoder idea, and each one explores a different way of combining fine detail with wider image context.</p>
+<figure class="pfig"><img src="images/projects/medical-segmentation.png" alt="Three medical images, showing a polyp, cell nuclei and a skin lesion, each with its black and white segmentation mask below"><figcaption class="muted">Medical images (top) and segmentation masks (bottom): a polyp, cell nuclei and a skin lesion. Adapted from Figs. 3–5 of the SegMed-Net paper.</figcaption></figure>
+<section><h2>Papers</h2><article class="ppaper"><h3>SegMed-Net</h3><p>Uses two encoders side by side: one is pretrained, and the other learns features specific to medical images. Their features are joined and passed through reverse decoder blocks and a densely connected decoder to produce the final mask.</p><p class="muted">A. Magdy, M. Hassaballah, M. H. Mohamed. <strong>SegMed-Net: a domain-aware dual encoder-decoder network with dense feature fusion for enhanced medical image segmentation</strong>. Signal, Image and Video Processing, Vol. 20(7), Article 401, 2026.</p><div class="pbtns"><a class="pbtn" href="https://doi.org/10.1007/s11760-026-05459-3" target="_blank" rel="noopener">Paper</a></div></article><article class="ppaper"><h3>HMSA-Net</h3><p>Builds the segmentation step by step, aggregating features from several scales of a hierarchical network, and targets biomedical images of different types.</p><p class="muted">A. Magdy, M. Hassaballah, M. H. Mohamed, M. M. Abdelsamea, K. N. Ismail. <strong>HMSA-Net: A hierarchical multi-scale aggregation network for multimodal biomedical image segmentation</strong>. Computers and Electrical Engineering, Vol. 129, Article 110780, 2026.</p><div class="pbtns"><a class="pbtn" href="https://doi.org/10.1016/j.compeleceng.2025.110780" target="_blank" rel="noopener">Paper</a></div></article><article class="ppaper"><h3>PolyRes-Net</h3><p>Extends the U-Net design with multi-level residual blocks in the encoder and attention gates before each decoder step. A final block merges the outputs of the different decoder levels.</p><p class="muted">A. Magdy, K. N. Ismail, M. H. Mohamed, M. Hassaballah, H. H. Mahmoud, M. M. Abdelsamea. <strong>PolyRes-Net: A Polyhierarchical Residual Network for Decoding Anatomical Complexity in Medical Image Segmentation</strong>. IEEE Access, Vol. 13, pp. 15312–15323, 2025.</p><div class="pbtns"><a class="pbtn" href="https://doi.org/10.1109/access.2024.3475877" target="_blank" rel="noopener">Paper</a></div></article></section>
+<section><h2>Datasets</h2><p>SegMed-Net and PolyRes-Net were both tested on four public datasets:</p><ul class="list"><li><a href="https://datasets.simula.no/kvasir-seg/" target="_blank" rel="noopener">Kvasir-SEG</a> (colon polyps)</li><li><a href="https://polyp.grand-challenge.org/CVCClinicDB/" target="_blank" rel="noopener">CVC-ClinicDB</a> (colon polyps)</li><li><a href="https://www.kaggle.com/c/data-science-bowl-2018" target="_blank" rel="noopener">2018 Data Science Bowl</a> (cell nuclei)</li><li><a href="https://challenge.isic-archive.com/landing/2018/" target="_blank" rel="noopener">ISIC 2018</a> (skin lesions)</li></ul></section>
+</main>
+<footer><div class="wrap">© 2026 M. Hassaballah · Last updated December 2026</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
