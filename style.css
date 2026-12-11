@@ -189,5 +189,5 @@ footer { margin-top: 4rem; padding: 24px 0; border-top: 1px solid var(--line); c
 .pphoto { aspect-ratio: 4 / 3; }
 
 /* red notice on the home page */
-.notice { color: #c62828; font-weight: 600; margin: 1.5rem 0 0; }
+.notice { color: #c62828; font-weight: 700; margin: 1.5rem 0 0; }
 @media (prefers-color-scheme: dark) { .notice { color: #ff8a80; } }
