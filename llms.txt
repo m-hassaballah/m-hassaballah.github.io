@@ -1,0 +1,67 @@
+# Mahmoud Hassaballah
+
+> Mahmoud Hassaballah (publishes as "M. Hassaballah") is a Full Professor of Computer Science at Prince Sattam Bin Abdulaziz University, Saudi Arabia, and Qena University, Egypt. His research covers computer vision, image processing, machine learning, biometrics, biomedical applications of AI, AI-generated content and data security.
+
+## About
+
+M. Hassaballah received the B.Sc. in Mathematics in 1997 and the M.Sc. in Computer Science in 2003, both from South Valley University, Egypt, and the Doctor of Engineering (D.Eng.) in Computer Science from Ehime University, Japan, in 2011. He was a visiting scholar with the Department of Computer and Communication Sciences, Wakayama University, Japan, in 2013, and with the GREAH Laboratory, Le Havre Normandie University, France, in 2019. He is currently a Full Professor of Computer Science in the Department of Computer Science, College of Computer Engineering and Sciences, Prince Sattam Bin Abdulaziz University, Saudi Arabia. He is also a Full Professor of Computer Science in the Department of Computer Science, Faculty of Computers and Information, Qena University, Egypt.
+
+## Current positions
+
+- Full Professor of Computer Science, Department of Computer Science, College of Computer Engineering and Sciences, Prince Sattam Bin Abdulaziz University, AlKharj, Saudi Arabia
+- Full Professor of Computer Science, Department of Computer Science, Faculty of Computers and Information, Qena University, Qena, Egypt.
+
+## Research interests
+
+- Image Processing
+- Computer Vision
+- Machine Learning
+- AI-Generated Content
+- Biometrics Systems
+- Data Security
+- Human-Centered Artificial Intelligence
+- Nature-Inspired Optimization Algorithms
+- Biomedical Applications of AI & Computer Vision
+
+## Publications
+
+77 journal articles, 25 conference papers, 15 book chapters and 6 books. Full list: https://m-hassaballah.github.io/publications.html
+
+### Books
+
+- P. Naveen and M. Hassaballah, Human-Centred AI for Intelligent Healthcare: Approaches and Technologies, Academic Press, 2027. ISBN: 9780443339998
+- M. Hassaballah and Ali Ismail. Deep Learning in Computer Vision: Principles and Applications. CRC Press, 2020, ISBN: 9781138544420 https://doi.org/10.1201/9781351003827
+- M. Hassaballah, Digital Media Steganography: Principles, Algorithms, and Advances, Elsevier, 2020, ISBN: 9780128194386 https://doi.org/10.1016/C2018-0-04865-3
+- M. Hassaballah and K. Hosny. Recent Advances in Computer Vision: Theories and Applications. In Studies in Computational Intelligence Series by Springer, 2019. ISBN: 978-3-030-02999-9.
+- Gang Zhang, Jingsheng Chen, Ya Su, M. Hassaballah, and Lianqiang Niu, Advances in Video Face Recognition. Science Press, China, May 2018. ISBN: 9787030538468.
+- Ali Ismail and M. Hassaballah. Image Feature Detectors and Descriptors: Foundations and Applications. In the Studies in Computational Intelligence Series, Springer, 2016, ISBN: 978-3-319-28854-3.
+
+## Featured projects
+
+- [Facial Features Detection and Localization](https://m-hassaballah.github.io/project-facial-features-detection.html): Cognitive Computation, Vol. 16(4), 2024
+- [3D Object Editing](https://amateurc.github.io/svgs.github.io/): ACM Transactions on Multimedia Computing, Communications, and Applications, Vol. 22(8), 2026
+- Drone Detection and Recognition (coming soon)
+- [Dental Image Segmentation](https://byte2bite.github.io/FU-Mamba/): Neurocomputing, Vol. 701, 2026
+- [Diffusion Models for 3D Tooth Generation](https://amateurc.github.io/CF-3DTeeth/): IEEE Transactions on Visualization and Computer Graphics, Vol. 32(7), 2026
+- [Medical Image Segmentation](https://m-hassaballah.github.io/project-medical-image-segmentation.html): Computers and Electrical Engineering, Vol. 129, 2026
+- [Vehicle Detection and Tracking](https://m-hassaballah.github.io/project-vehicle-detection-and-tracking.html): IEEE Transactions on Intelligent Transportation Systems, Vol. 22(7), 2021
+- [Biometrics and Face Analysis](https://m-hassaballah.github.io/project-biometrics-and-face-analysis.html): Engineering Applications of Artificial Intelligence, Vol. 128, 2024
+- [Face Privacy and Forgery Protection](https://m-hassaballah.github.io/project-face-privacy-and-forgery-protection.html): IEEE Transactions on Information Forensics and Security, Vol. 19, 2024
+- [Digital Media Steganography](https://m-hassaballah.github.io/project-digital-media-steganography.html): IEEE Transactions on Industrial Informatics, Vol. 17(11), 2021
+
+## Pages
+
+- [Home](https://m-hassaballah.github.io/)
+- [Research](https://m-hassaballah.github.io/research.html)
+- [Publications](https://m-hassaballah.github.io/publications.html)
+- [Service](https://m-hassaballah.github.io/service.html)
+- [Teaching](https://m-hassaballah.github.io/teaching.html)
+- [Personal](https://m-hassaballah.github.io/personal.html)
+
+## Profiles
+
+- [Google Scholar](https://scholar.google.com/citations?user=RPEDu_kAAAAJ&hl=en)
+- [Scopus ID](https://www.scopus.com/authid/detail.uri?authorId=36602545600)
+- [Web of Science](https://www.webofscience.com/wos/author/record/A-5197-2018)
+- [ORCID](http://orcid.org/0000-0001-5655-8511)
+- [DBLP](https://dblp.org/pid/09/8484.html)
