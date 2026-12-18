@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TinyDrone-DETR: Density-Guided Detection of Small Drones under Scene-Disjoint Evaluation">
+  <meta name="keywords" content="drone detection, tiny object detection, detection transformer, density guidance, counter-UAV">
+  <title>TinyDrone-DETR</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-2 publication-title">TinyDrone-DETR: Density-Guided Detection of Small Drones under Scene-Disjoint Evaluation</h1>
+      <div class="is-size-5 publication-authors">
+        <span class="author-block">M. Hassaballah</span>
+      </div>
+      <div class="is-size-6 publication-authors">
+        <span class="author-block">Department of Computer Science, College of Computer Engineering and Sciences,<br>Prince Sattam Bin Abdulaziz University, Saudi Arabia</span>
+      </div>
+      <div class="publication-links">
+        <span class="link-block">
+          <a class="external-link button is-normal is-rounded is-dark" title="Available after publication">
+            <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper (coming soon)</span>
+          </a>
+        </span>
+        <span class="link-block">
+          <a class="external-link button is-normal is-rounded is-dark" title="Released upon publication">
+            <span class="icon"><i class="fab fa-github"></i></span><span>Code (coming soon)</span>
+          </a>
+        </span>
+        <span class="link-block">
+          <a href="https://doi.org/10.5281/zenodo.5500576" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+            <span class="icon"><i class="fas fa-database"></i></span><span>Halmstad dataset</span>
+          </a>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="./static/images/architecture.png" alt="Overview of TinyDrone-DETR">
+      <h2 class="subtitle has-text-centered">
+        <span class="dnerf">TinyDrone-DETR</span> predicts a density map of object centers on a stride-4 feature level and uses it to select the decoder queries.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>Detecting small drones at long range is central to counter-UAV surveillance, where a target often covers only a few pixels of the image. Real-time detection transformers initialize their decoder queries from the encoder tokens with the highest classification scores, a choice that suits objects of ordinary size but leaves tiny targets, which contribute little evidence to any token, at a disadvantage. In addition, drone detectors are usually evaluated on random splits of video data, in which nearly identical scenes appear in both training and test sets. In this paper, we address both problems with TinyDrone-DETR, a compact density-guided detection transformer, and a scene-disjoint evaluation protocol.</p>
+          <p>Specifically, a ResNet-18 backbone, a transformer encoder layer, and a bidirectional neck produce features at four levels, the finest at stride 4, where small targets remain visible. On this level, a light density head learns a map of object centers from Gaussian targets, and a density-guided query selection takes the local maxima of the map as the first queries and completes the set with the best-scoring tokens of all levels. A three-layer decoder refines the boxes, which are trained with a normalized Wasserstein distance term suited to tiny objects, and near-duplicate detections are merged. Furthermore, the videos of the Halmstad dataset are grouped by background so that no scene is shared by the training, validation, and test sets, results are averaged over three training runs, and differences are bootstrapped over the 29 test scene groups.</p>
+          <p>Relative to the same network with 60 score-ranked queries, TinyDrone-DETR raises AP<sub>50</sub> from 0.738 to 0.789 (95% interval of the gain: +0.005 to +0.104), reduces false alarms from 0.078 to 0.052 per frame, and increases recall for targets below 12&nbsp;px from 0.676 to 0.764, while recall for targets of 32&nbsp;px or more is lower (0.519 against 0.898). Its accuracy is comparable to that of COCO-pretrained YOLOv8s and YOLO11s trained on the same videos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+    <div class="content has-text-justified">
+      <p>The baseline detector is a small detection transformer in the layout of RT-DETR with an additional stride-4 level P<sub>2</sub>. Every position of every level becomes a token with a score and a box proposal, and the baseline takes the 60 best-scoring tokens as decoder queries. TinyDrone-DETR replaces this rule with <b>density-guided query selection</b>: a light head on P<sub>2</sub> predicts a map of object centers, its local maxima become the first queries, and the best-scoring tokens of all levels fill the remaining places.</p>
+    </div>
+    <figure class="figure-block">
+      <img src="./static/images/dqs.png" alt="Density-guided query selection">
+      <figcaption>Density-guided query selection.</figcaption>
+    </figure>
+    <figure class="figure-block">
+      <img src="./static/images/decoder.png" alt="Decoder layer">
+      <figcaption>One decoder layer. The refined boxes become the reference boxes of the next layer (three layers).</figcaption>
+    </figure>
+    <figure class="figure-block">
+      <img src="./static/images/density.png" alt="Density maps and queries">
+      <figcaption>Target and predicted density maps, selected queries, and detections on validation frames (one randomly drawn video per class).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Scene-disjoint evaluation</h2>
+    <div class="content has-text-justified">
+      <p>In a random split of the Halmstad files by video, 39 of 71 test videos had a training video with an almost identical background. We therefore group the 285 visible-light videos by background and assign whole groups to training (174 videos, 52 groups), validation (39 videos, 10 groups), and test (72 videos, 29 groups). Every detector is trained with three seeds, and differences are given with 95% intervals from a bootstrap over the test scene groups.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Results on Halmstad</h2>
+    <div class="table-container">
+      <table class="table is-striped is-hoverable is-fullwidth is-narrow results">
+        <thead>
+          <tr><th>Detector</th><th>Seeds</th><th>Params (M)</th><th>Val. AP<sub>50</sub></th><th>Test AP<sub>50</sub></th><th>AP<sub>50:95</sub></th><th>AP<sub>50</sub><sup>&lt;16</sup></th><th>Recall</th><th>FA/frame</th><th>Recall at 0.05 FA</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Baseline</td><td>3</td><td>15.6</td><td>0.633 ± 0.006</td><td>0.738 ± 0.012</td><td>0.261 ± 0.006</td><td>0.720 ± 0.007</td><td>0.824 ± 0.028</td><td>0.078 ± 0.005</td><td>0.663 ± 0.135</td></tr>
+          <tr class="ours"><td>TinyDrone-DETR</td><td>3</td><td>15.7</td><td>0.683 ± 0.022</td><td><b>0.789</b> ± 0.004</td><td><b>0.291</b> ± 0.006</td><td><b>0.764</b> ± 0.016</td><td>0.837 ± 0.033</td><td>0.052 ± 0.004</td><td>0.828 ± 0.025</td></tr>
+          <tr><td>YOLOv8s</td><td>3</td><td>11.1</td><td>0.690 ± 0.063</td><td>0.766 ± 0.097</td><td><b>0.291</b> ± 0.057</td><td>0.707 ± 0.105</td><td>0.775 ± 0.048</td><td><b>0.014</b> ± 0.008</td><td><b>0.861</b> ± 0.023</td></tr>
+          <tr><td>YOLO11s</td><td>3</td><td>9.4</td><td><b>0.713</b> ± 0.027</td><td>0.727 ± 0.025</td><td>0.269 ± 0.024</td><td>0.685 ± 0.043</td><td><b>0.856</b> ± 0.030</td><td>0.053 ± 0.029</td><td>0.783 ± 0.150</td></tr>
+          <tr><td>RT-DETR-L</td><td>1</td><td>32.8</td><td>0.691</td><td>0.850</td><td>0.359</td><td>0.819</td><td>0.908</td><td>0.092</td><td>0.894</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Mean ± standard deviation over training seeds; validation: 39 videos, test: 72 videos. Recall and false alarms (FA) per frame at score ≥ 0.5. Best three-seed mean in bold; RT-DETR-L was trained once and is not marked.</p>
+    <figure class="figure-block">
+      <img src="./static/images/curves_generic.png" alt="Precision-recall, F1 and recall-false alarm curves">
+      <figcaption>(a) Precision–recall, (b) F1 against score threshold, and (c) recall against false alarms per frame on the test videos. Bands span three seeds.</figcaption>
+    </figure>
+    <figure class="figure-block">
+      <img src="./static/images/runs_size.png" alt="AP50 of single runs and recall by target size">
+      <figcaption>(a) AP<sub>50</sub> of the single training runs and (b) recall by target size at 0.05 false alarms per frame.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Examples</h2>
+    <figure class="figure-block">
+      <img src="./static/images/compare_samples.png" alt="Detections of five detectors on test frames">
+      <figcaption>Detections of five detectors (seed 0, score ≥ 0.5) on two randomly drawn test videos per class. Green: ground truth; orange: detections with scores.</figcaption>
+    </figure>
+    <figure class="figure-block">
+      <img src="./static/images/synthetic_samples_better.png" alt="Synthetic benchmark examples" style="max-width:640px">
+      <figcaption>Selected cases from the synthetic test split in which the model with motion and density-guided query selection finds a target that the baseline misses, one per class.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{hassaballah2026tinydrone,
+  author  = {Hassaballah, M.},
+  title   = {TinyDrone-DETR: Density-Guided Detection of Small Drones under Scene-Disjoint Evaluation},
+  journal = {Under review},
+  year    = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+          The page design is adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
