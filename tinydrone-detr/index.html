@@ -44,17 +44,6 @@
   </div>
 </section>
 
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <img src="./static/images/architecture.png" alt="Overview of TinyDrone-DETR">
-      <h2 class="subtitle has-text-centered">
-        <span class="dnerf">TinyDrone-DETR</span> predicts a density map of object centers on a stride-4 feature level and uses it to select the decoder queries.
-      </h2>
-    </div>
-  </div>
-</section>
-
 <section class="section">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
@@ -74,6 +63,10 @@
     <div class="content has-text-justified">
       <p>The baseline detector is a small detection transformer in the layout of RT-DETR with an additional stride-4 level P<sub>2</sub>. Every position of every level becomes a token with a score and a box proposal, and the baseline takes the 60 best-scoring tokens as decoder queries. TinyDrone-DETR replaces this rule with <b>density-guided query selection</b>: a light head on P<sub>2</sub> predicts a map of object centers, its local maxima become the first queries, and the best-scoring tokens of all levels fill the remaining places.</p>
     </div>
+    <figure class="figure-block">
+      <img src="./static/images/architecture.png" alt="Overview of TinyDrone-DETR">
+      <figcaption>TinyDrone-DETR predicts a density map of object centers on a stride-4 feature level and uses it to select the decoder queries.</figcaption>
+    </figure>
     <figure class="figure-block">
       <img src="./static/images/dqs.png" alt="Density-guided query selection">
       <figcaption>Density-guided query selection.</figcaption>
